@@ -1,0 +1,1544 @@
+Analysis & Synthesis report for circuito_monociclo
+Tue May 27 10:23:09 2025
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. Removed Registers Triggering Further Register Optimizations
+ 10. General Register Statistics
+ 11. Registers Packed Into Inferred Megafunctions
+ 12. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 13. Source assignments for dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated
+ 14. Parameter Settings for User Entity Instance: mux:inst6
+ 15. Parameter Settings for User Entity Instance: mux:inst21
+ 16. Parameter Settings for User Entity Instance: mux:inst14
+ 17. Parameter Settings for User Entity Instance: mux:inst15
+ 18. Parameter Settings for User Entity Instance: mux:inst5
+ 19. Parameter Settings for User Entity Instance: deslocaDoisBitsEsq:inst11
+ 20. Parameter Settings for User Entity Instance: deslocaDoisBitsEsqJump:inst23
+ 21. Parameter Settings for Inferred Entity Instance: dmem:inst2|altsyncram:mem_rtl_0
+ 22. altsyncram Parameter Settings by Entity Instance
+ 23. Elapsed Time Per Partition
+ 24. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Tue May 27 10:23:09 2025           ;
+; Quartus II 64-Bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; circuito_monociclo                              ;
+; Top-level Entity Name              ; circuito_monociclo                              ;
+; Family                             ; Cyclone IV E                                    ;
+; Total logic elements               ; 614                                             ;
+;     Total combinational functions  ; 506                                             ;
+;     Dedicated logic registers      ; 171                                             ;
+; Total registers                    ; 171                                             ;
+; Total pins                         ; 89                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP4CE115F29C7      ;                    ;
+; Top-level entity name                                                      ; circuito_monociclo ; circuito_monociclo ;
+; Family name                                                                ; Cyclone IV E       ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                 ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM Block Balancing                                                   ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; On                 ; On                 ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 12     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                          ;
++------------------------------------------------+-----------------+-------------------------------------------------------+--------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path               ; Used in Netlist ; File Type                                             ; File Name with Absolute Path                                                               ; Library ;
++------------------------------------------------+-----------------+-------------------------------------------------------+--------------------------------------------------------------------------------------------+---------+
+; circuito_monociclo.bdf                         ; yes             ; User Block Diagram/Schematic File                     ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/circuito_monociclo.bdf                         ;         ;
+; ula_Vhdl1.vhd                                  ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/ula_Vhdl1.vhd                                  ;         ;
+; memoria_instrucao_Vhdl2.vhd                    ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/memoria_instrucao_Vhdl2.vhd                    ;         ;
+; memoria_dados_Vhdl.vhd                         ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/memoria_dados_Vhdl.vhd                         ;         ;
+; banco_registradores_Vhdl.vhd                   ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/banco_registradores_Vhdl.vhd                   ;         ;
+; sign_extend_Vhdl.vhd                           ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/sign_extend_Vhdl.vhd                           ;         ;
+; mux_Vhdl.vhd                                   ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/mux_Vhdl.vhd                                   ;         ;
+; main_controller_Vhdl.vhd                       ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/main_controller_Vhdl.vhd                       ;         ;
+; alu_decoder_Vhdl.vhd                           ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/alu_decoder_Vhdl.vhd                           ;         ;
+; desloca_dois_bits_esq_Vhdl.vhd                 ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/desloca_dois_bits_esq_Vhdl.vhd                 ;         ;
+; somador_Vhdl.vhd                               ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/somador_Vhdl.vhd                               ;         ;
+; somador_com_quatro_Vhdl.vhd                    ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/somador_com_quatro_Vhdl.vhd                    ;         ;
+; pc_Vhdl.vhd                                    ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/pc_Vhdl.vhd                                    ;         ;
+; combinador_Vhdl.vhd                            ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/combinador_Vhdl.vhd                            ;         ;
+; desloca_dois_bits_esq_JUMP_Vhdl.vhd            ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/desloca_dois_bits_esq_JUMP_Vhdl.vhd            ;         ;
+; decodificador_hexa_Vhdl.vhd                    ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/decodificador_hexa_Vhdl.vhd                    ;         ;
+; divisor_clock_Vhdl.vhd                         ; yes             ; User VHDL File                                        ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/divisor_clock_Vhdl.vhd                         ;         ;
+; altsyncram.tdf                                 ; yes             ; Megafunction                                          ; c:/altera/13.0sp1/quartus/libraries/megafunctions/altsyncram.tdf                           ;         ;
+; stratix_ram_block.inc                          ; yes             ; Megafunction                                          ; c:/altera/13.0sp1/quartus/libraries/megafunctions/stratix_ram_block.inc                    ;         ;
+; lpm_mux.inc                                    ; yes             ; Megafunction                                          ; c:/altera/13.0sp1/quartus/libraries/megafunctions/lpm_mux.inc                              ;         ;
+; lpm_decode.inc                                 ; yes             ; Megafunction                                          ; c:/altera/13.0sp1/quartus/libraries/megafunctions/lpm_decode.inc                           ;         ;
+; aglobal130.inc                                 ; yes             ; Megafunction                                          ; c:/altera/13.0sp1/quartus/libraries/megafunctions/aglobal130.inc                           ;         ;
+; a_rdenreg.inc                                  ; yes             ; Megafunction                                          ; c:/altera/13.0sp1/quartus/libraries/megafunctions/a_rdenreg.inc                            ;         ;
+; altrom.inc                                     ; yes             ; Megafunction                                          ; c:/altera/13.0sp1/quartus/libraries/megafunctions/altrom.inc                               ;         ;
+; altram.inc                                     ; yes             ; Megafunction                                          ; c:/altera/13.0sp1/quartus/libraries/megafunctions/altram.inc                               ;         ;
+; altdpram.inc                                   ; yes             ; Megafunction                                          ; c:/altera/13.0sp1/quartus/libraries/megafunctions/altdpram.inc                             ;         ;
+; db/altsyncram_bmc1.tdf                         ; yes             ; Auto-Generated Megafunction                           ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/db/altsyncram_bmc1.tdf                         ;         ;
+; db/circuito_monociclo.ram0_dmem_351e6b.hdl.mif ; yes             ; Auto-Generated Auto-Found Memory Initialization File  ; C:/Users/aluno/Desktop/lab/ProjetoMonociclo/db/circuito_monociclo.ram0_dmem_351e6b.hdl.mif ;         ;
++------------------------------------------------+-----------------+-------------------------------------------------------+--------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                               ;
++---------------------------------------------+-----------------------------+
+; Resource                                    ; Usage                       ;
++---------------------------------------------+-----------------------------+
+; Estimated Total logic elements              ; 614                         ;
+;                                             ;                             ;
+; Total combinational functions               ; 506                         ;
+; Logic element usage by number of LUT inputs ;                             ;
+;     -- 4 input functions                    ; 285                         ;
+;     -- 3 input functions                    ; 157                         ;
+;     -- <=2 input functions                  ; 64                          ;
+;                                             ;                             ;
+; Logic elements by mode                      ;                             ;
+;     -- normal mode                          ; 382                         ;
+;     -- arithmetic mode                      ; 124                         ;
+;                                             ;                             ;
+; Total registers                             ; 171                         ;
+;     -- Dedicated logic registers            ; 171                         ;
+;     -- I/O registers                        ; 0                           ;
+;                                             ;                             ;
+; I/O pins                                    ; 89                          ;
+; Embedded Multiplier 9-bit elements          ; 0                           ;
+; Maximum fan-out node                        ; clock_divider:inst9|clk_reg ;
+; Maximum fan-out                             ; 145                         ;
+; Total fan-out                               ; 2402                        ;
+; Average fan-out                             ; 2.81                        ;
++---------------------------------------------+-----------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                       ;
++--------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------+--------------+
+; Compilation Hierarchy Node     ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                           ; Library Name ;
++--------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------+--------------+
+; |circuito_monociclo            ; 506 (13)          ; 171 (0)      ; 0           ; 0            ; 0       ; 0         ; 89   ; 0            ; |circuito_monociclo                           ; work         ;
+;    |adder:inst13|              ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|adder:inst13              ; work         ;
+;    |aluDecoder:inst8|          ; 3 (3)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|aluDecoder:inst8          ; work         ;
+;    |banco_registradores:inst3| ; 120 (120)         ; 140 (140)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|banco_registradores:inst3 ; work         ;
+;    |clock_divider:inst9|       ; 48 (48)           ; 27 (27)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|clock_divider:inst9       ; work         ;
+;    |hex_decoder:display_1|     ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|hex_decoder:display_1     ; work         ;
+;    |hex_decoder:display_2|     ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|hex_decoder:display_2     ; work         ;
+;    |hex_decoder:display_3|     ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|hex_decoder:display_3     ; work         ;
+;    |hex_decoder:display_4|     ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|hex_decoder:display_4     ; work         ;
+;    |hex_decoder:display_5|     ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|hex_decoder:display_5     ; work         ;
+;    |hex_decoder:display_6|     ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|hex_decoder:display_6     ; work         ;
+;    |hex_decoder:display_7|     ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|hex_decoder:display_7     ; work         ;
+;    |hex_decoder:display_8|     ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|hex_decoder:display_8     ; work         ;
+;    |imem:inst17|               ; 15 (15)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|imem:inst17               ; work         ;
+;    |mainController:inst10|     ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|mainController:inst10     ; work         ;
+;    |mux:inst5|                 ; 37 (37)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|mux:inst5                 ; work         ;
+;    |pc:inst7|                  ; 8 (8)             ; 4 (4)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|pc:inst7                  ; work         ;
+;    |somaQuatro:inst16|         ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|somaQuatro:inst16         ; work         ;
+;    |ula:inst|                  ; 197 (197)         ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |circuito_monociclo|ula:inst                  ; work         ;
++--------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++---------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                    ;
++-----------------------------------------+---------------------------------------------+
+; Register name                           ; Reason for Removal                          ;
++-----------------------------------------+---------------------------------------------+
+; pc:inst7|pc_reg[1]                      ; Merged with pc:inst7|pc_reg[0]              ;
+; pc:inst7|pc_reg[0]                      ; Stuck at GND due to stuck port data_in      ;
+; banco_registradores:inst3|mem~166       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~167       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~168       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~169       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~170       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~171       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~172       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~173       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~174       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~175       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~176       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~177       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~178       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~179       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~180       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~181       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~182       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~183       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~184       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~185       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~186       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~187       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~188       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~189       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~190       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~191       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~192       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~193       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~194       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~195       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~196       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~197       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~198       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~199       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~200       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~201       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~202       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~203       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~204       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~205       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~206       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~207       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~208       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~209       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~210       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~211       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~212       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~213       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~214       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~215       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~216       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~217       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~218       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~219       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~220       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~221       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~222       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~223       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~224       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~225       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~226       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~227       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~228       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~229       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~230       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~231       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~232       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~233       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~234       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~235       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~236       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~237       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~238       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~239       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~240       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~241       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~242       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~243       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~244       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~245       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~246       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~247       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~248       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~249       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~250       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~251       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~252       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~253       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~254       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~255       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~256       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~257       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~258       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~259       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~260       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~261       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~262       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~263       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~264       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~265       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~266       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~267       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~268       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~269       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~270       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~271       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~272       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~273       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~274       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~275       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~276       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~277       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~278       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~279       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~280       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~281       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~282       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~283       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~284       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~285       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~286       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~287       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~288       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~289       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~290       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~291       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~292       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~293       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~422       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~423       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~424       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~425       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~426       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~427       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~428       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~429       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~430       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~431       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~432       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~433       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~434       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~435       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~436       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~437       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~438       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~439       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~440       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~441       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~442       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~443       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~444       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~445       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~446       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~447       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~448       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~449       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~450       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~451       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~452       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~453       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~454       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~455       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~456       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~457       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~458       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~459       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~460       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~461       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~462       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~463       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~464       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~465       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~466       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~467       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~468       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~469       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~470       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~471       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~472       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~473       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~474       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~475       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~476       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~477       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~478       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~479       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~480       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~481       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~482       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~483       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~484       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~485       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~486       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~487       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~488       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~489       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~490       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~491       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~492       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~493       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~494       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~495       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~496       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~497       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~498       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~499       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~500       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~501       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~502       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~503       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~504       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~505       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~506       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~507       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~508       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~509       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~510       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~511       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~512       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~513       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~514       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~515       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~516       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~517       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~518       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~519       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~520       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~521       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~522       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~523       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~524       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~525       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~526       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~527       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~528       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~529       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~530       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~531       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~532       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~533       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~534       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~535       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~536       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~537       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~538       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~539       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~540       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~541       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~542       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~543       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~544       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~545       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~546       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~547       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~548       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~549       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~550       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~551       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~552       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~553       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~554       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~555       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~556       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~557       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~558       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~559       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~560       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~561       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~562       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~563       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~564       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~565       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~566       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~567       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~568       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~569       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~570       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~571       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~572       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~573       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~574       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~575       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~576       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~577       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~578       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~579       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~580       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~581       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~582       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~583       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~584       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~585       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~586       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~587       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~588       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~589       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~590       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~591       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~592       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~593       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~594       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~595       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~596       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~597       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~598       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~599       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~600       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~601       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~602       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~603       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~604       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~605       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~606       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~607       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~608       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~609       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~610       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~611       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~612       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~613       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~614       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~615       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~616       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~617       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~618       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~619       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~620       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~621       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~622       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~623       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~624       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~625       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~626       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~627       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~628       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~629       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~630       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~631       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~632       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~633       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~634       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~635       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~636       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~637       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~638       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~639       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~640       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~641       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~642       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~643       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~644       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~645       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~646       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~647       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~648       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~649       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~650       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~651       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~652       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~653       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~654       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~655       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~656       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~657       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~658       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~659       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~660       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~661       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~662       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~663       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~664       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~665       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~666       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~667       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~668       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~669       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~670       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~671       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~672       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~673       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~674       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~675       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~676       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~677       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~678       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~679       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~680       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~681       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~682       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~683       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~684       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~685       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~686       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~687       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~688       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~689       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~690       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~691       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~692       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~693       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~694       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~695       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~696       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~697       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~698       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~699       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~700       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~701       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~702       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~703       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~704       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~705       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~706       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~707       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~708       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~709       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~710       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~711       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~712       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~713       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~714       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~715       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~716       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~717       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~718       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~719       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~720       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~721       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~722       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~723       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~724       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~725       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~726       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~727       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~728       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~729       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~730       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~731       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~732       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~733       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~734       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~735       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~736       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~737       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~738       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~739       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~740       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~741       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~742       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~743       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~744       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~745       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~746       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~747       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~748       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~749       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~750       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~751       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~752       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~753       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~754       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~755       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~756       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~757       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~758       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~759       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~760       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~761       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~762       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~763       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~764       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~765       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~766       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~767       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~768       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~769       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~770       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~771       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~772       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~773       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~774       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~775       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~776       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~777       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~778       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~779       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~780       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~781       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~782       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~783       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~784       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~785       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~786       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~787       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~788       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~789       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~790       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~791       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~792       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~793       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~794       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~795       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~796       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~797       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~798       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~799       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~800       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~801       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~802       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~803       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~804       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~805       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~806       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~807       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~808       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~809       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~810       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~811       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~812       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~813       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~814       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~815       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~816       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~817       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~818       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~819       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~820       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~821       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~822       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~823       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~824       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~825       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~826       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~827       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~828       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~829       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~830       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~831       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~832       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~833       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~834       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~835       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~836       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~837       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~838       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~839       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~840       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~841       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~842       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~843       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~844       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~845       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~846       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~847       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~848       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~849       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~850       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~851       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~852       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~853       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~854       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~855       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~856       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~857       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~858       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~859       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~860       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~861       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~862       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~863       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~864       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~865       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~866       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~867       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~868       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~869       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~870       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~871       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~872       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~873       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~874       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~875       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~876       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~877       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~878       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~879       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~880       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~881       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~882       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~883       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~884       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~885       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~886       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~887       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~888       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~889       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~890       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~891       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~892       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~893       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~894       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~895       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~896       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~897       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~898       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~899       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~900       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~901       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~902       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~903       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~904       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~905       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~906       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~907       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~908       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~909       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~910       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~911       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~912       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~913       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~914       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~915       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~916       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~917       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~918       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~919       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~920       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~921       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~922       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~923       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~924       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~925       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~926       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~927       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~928       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~929       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~930       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~931       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~932       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~933       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~934       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~935       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~936       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~937       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~938       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~939       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~940       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~941       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~942       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~943       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~944       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~945       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~946       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~947       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~948       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~949       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~950       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~951       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~952       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~953       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~954       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~955       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~956       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~957       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~958       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~959       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~960       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~961       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~962       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~963       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~964       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~965       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~966       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~967       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~968       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~969       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~970       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~971       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~972       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~973       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~974       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~975       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~976       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~977       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~978       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~979       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~980       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~981       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~982       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~983       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~984       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~985       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~986       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~987       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~988       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~989       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~990       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~991       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~992       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~993       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~994       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~995       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~996       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~997       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~998       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~999       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1000      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1001      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1002      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1003      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1004      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1005      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1006      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1007      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1008      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1009      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1010      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1011      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1012      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1013      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1014      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1015      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1016      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1017      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1018      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1019      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1020      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1021      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1022      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1023      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1024      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1025      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1026      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1027      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1028      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1029      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1030      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1031      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1032      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1033      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1034      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1035      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1036      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1037      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1038      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1039      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1040      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1041      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1042      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1043      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1044      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1045      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1046      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1047      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1048      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1049      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1050      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1051      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1052      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1053      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1054      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1055      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1056      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1057      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1058      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1059      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1060      ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~1061      ; Lost fanout                                 ;
+; pc:inst7|pc_reg[6..31]                  ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~38        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~102       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~134       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~121       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~153       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~120       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~152       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~119       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~151       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~118       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~150       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~117       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~149       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~116       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~148       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~115       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~147       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~114       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~146       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~113       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~145       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~112       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~144       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~111       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~143       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~110       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~142       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~109       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~141       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~108       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~140       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~107       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~139       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~106       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~138       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~41        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~105       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~137       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~40        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~104       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~136       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~39        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~103       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~135       ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~57        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~56        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~55        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~54        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~53        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~52        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~51        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~50        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~49        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~48        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~47        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~46        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~45        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~44        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~43        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~42        ; Lost fanout                                 ;
+; banco_registradores:inst3|mem~101       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~100       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~99        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~98        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~97        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~96        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~95        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~94        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~93        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~92        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~91        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~90        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~89        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~88        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~87        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~86        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~85        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~84        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~83        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~82        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~81        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~80        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~79        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~78        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~77        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~76        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~75        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~74        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~73        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~72        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~71        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~70        ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~165       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~164       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~163       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~162       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~161       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~160       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~159       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~158       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~157       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~156       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~155       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~154       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~133       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~132       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~131       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~130       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~129       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~128       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~127       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~126       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~125       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~124       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~123       ; Stuck at GND due to stuck port clock_enable ;
+; banco_registradores:inst3|mem~122       ; Stuck at GND due to stuck port clock_enable ;
+; Total Number of Removed Registers = 912 ;                                             ;
++-----------------------------------------+---------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                    ;
++---------------------+--------------------+-------------------------------------------------------------------------------------+
+; Register name       ; Reason for Removal ; Registers Removed due to This Register                                              ;
++---------------------+--------------------+-------------------------------------------------------------------------------------+
+; pc:inst7|pc_reg[31] ; Lost Fanouts       ; pc:inst7|pc_reg[30], pc:inst7|pc_reg[29], pc:inst7|pc_reg[28], pc:inst7|pc_reg[27], ;
+;                     ;                    ; pc:inst7|pc_reg[26], pc:inst7|pc_reg[25], pc:inst7|pc_reg[24], pc:inst7|pc_reg[23], ;
+;                     ;                    ; pc:inst7|pc_reg[22], pc:inst7|pc_reg[21], pc:inst7|pc_reg[20], pc:inst7|pc_reg[19], ;
+;                     ;                    ; pc:inst7|pc_reg[18], pc:inst7|pc_reg[17], pc:inst7|pc_reg[16], pc:inst7|pc_reg[15], ;
+;                     ;                    ; pc:inst7|pc_reg[14], pc:inst7|pc_reg[13], pc:inst7|pc_reg[12], pc:inst7|pc_reg[11], ;
+;                     ;                    ; pc:inst7|pc_reg[10], pc:inst7|pc_reg[9], pc:inst7|pc_reg[8], pc:inst7|pc_reg[7],    ;
+;                     ;                    ; pc:inst7|pc_reg[6]                                                                  ;
++---------------------+--------------------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 171   ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 4     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 140   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++----------------------------------------------------+
+; Registers Packed Into Inferred Megafunctions       ;
++----------------------+----------------------+------+
+; Register Name        ; Megafunction         ; Type ;
++----------------------+----------------------+------+
+; dmem:inst2|rd[0..31] ; dmem:inst2|mem_rtl_0 ; RAM  ;
++----------------------+----------------------+------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------+
+; 3:1                ; 15 bits   ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; Yes        ; |circuito_monociclo|pc:inst7|pc_reg[22] ;
+; 3:1                ; 15 bits   ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; Yes        ; |circuito_monociclo|pc:inst7|pc_reg[21] ;
+; 8:1                ; 31 bits   ; 155 LEs       ; 124 LEs              ; 31 LEs                 ; No         ; |circuito_monociclo|ula:inst|Mux22      ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------+
+
+
++---------------------------------------------------------------------------------------+
+; Source assignments for dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated ;
++---------------------------------+--------------------+------+-------------------------+
+; Assignment                      ; Value              ; From ; To                      ;
++---------------------------------+--------------------+------+-------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                       ;
++---------------------------------+--------------------+------+-------------------------+
+
+
++--------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mux:inst6 ;
++----------------+-------+-------------------------------+
+; Parameter Name ; Value ; Type                          ;
++----------------+-------+-------------------------------+
+; width          ; 32    ; Signed Integer                ;
++----------------+-------+-------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mux:inst21 ;
++----------------+-------+--------------------------------+
+; Parameter Name ; Value ; Type                           ;
++----------------+-------+--------------------------------+
+; width          ; 32    ; Signed Integer                 ;
++----------------+-------+--------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mux:inst14 ;
++----------------+-------+--------------------------------+
+; Parameter Name ; Value ; Type                           ;
++----------------+-------+--------------------------------+
+; width          ; 32    ; Signed Integer                 ;
++----------------+-------+--------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mux:inst15 ;
++----------------+-------+--------------------------------+
+; Parameter Name ; Value ; Type                           ;
++----------------+-------+--------------------------------+
+; width          ; 5     ; Signed Integer                 ;
++----------------+-------+--------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mux:inst5 ;
++----------------+-------+-------------------------------+
+; Parameter Name ; Value ; Type                          ;
++----------------+-------+-------------------------------+
+; width          ; 32    ; Signed Integer                ;
++----------------+-------+-------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: deslocaDoisBitsEsq:inst11 ;
++----------------+-------+-----------------------------------------------+
+; Parameter Name ; Value ; Type                                          ;
++----------------+-------+-----------------------------------------------+
+; width          ; 32    ; Signed Integer                                ;
++----------------+-------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: deslocaDoisBitsEsqJump:inst23 ;
++----------------+-------+---------------------------------------------------+
+; Parameter Name ; Value ; Type                                              ;
++----------------+-------+---------------------------------------------------+
+; width          ; 28    ; Signed Integer                                    ;
++----------------+-------+---------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: dmem:inst2|altsyncram:mem_rtl_0                     ;
++------------------------------------+------------------------------------------------+----------------+
+; Parameter Name                     ; Value                                          ; Type           ;
++------------------------------------+------------------------------------------------+----------------+
+; BYTE_SIZE_BLOCK                    ; 8                                              ; Untyped        ;
+; AUTO_CARRY_CHAINS                  ; ON                                             ; AUTO_CARRY     ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                            ; IGNORE_CARRY   ;
+; AUTO_CASCADE_CHAINS                ; ON                                             ; AUTO_CASCADE   ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                            ; IGNORE_CASCADE ;
+; WIDTH_BYTEENA                      ; 1                                              ; Untyped        ;
+; OPERATION_MODE                     ; SINGLE_PORT                                    ; Untyped        ;
+; WIDTH_A                            ; 32                                             ; Untyped        ;
+; WIDTHAD_A                          ; 6                                              ; Untyped        ;
+; NUMWORDS_A                         ; 64                                             ; Untyped        ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                   ; Untyped        ;
+; ADDRESS_ACLR_A                     ; NONE                                           ; Untyped        ;
+; OUTDATA_ACLR_A                     ; NONE                                           ; Untyped        ;
+; WRCONTROL_ACLR_A                   ; NONE                                           ; Untyped        ;
+; INDATA_ACLR_A                      ; NONE                                           ; Untyped        ;
+; BYTEENA_ACLR_A                     ; NONE                                           ; Untyped        ;
+; WIDTH_B                            ; 1                                              ; Untyped        ;
+; WIDTHAD_B                          ; 1                                              ; Untyped        ;
+; NUMWORDS_B                         ; 1                                              ; Untyped        ;
+; INDATA_REG_B                       ; CLOCK1                                         ; Untyped        ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                         ; Untyped        ;
+; RDCONTROL_REG_B                    ; CLOCK1                                         ; Untyped        ;
+; ADDRESS_REG_B                      ; CLOCK1                                         ; Untyped        ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                   ; Untyped        ;
+; BYTEENA_REG_B                      ; CLOCK1                                         ; Untyped        ;
+; INDATA_ACLR_B                      ; NONE                                           ; Untyped        ;
+; WRCONTROL_ACLR_B                   ; NONE                                           ; Untyped        ;
+; ADDRESS_ACLR_B                     ; NONE                                           ; Untyped        ;
+; OUTDATA_ACLR_B                     ; NONE                                           ; Untyped        ;
+; RDCONTROL_ACLR_B                   ; NONE                                           ; Untyped        ;
+; BYTEENA_ACLR_B                     ; NONE                                           ; Untyped        ;
+; WIDTH_BYTEENA_A                    ; 1                                              ; Untyped        ;
+; WIDTH_BYTEENA_B                    ; 1                                              ; Untyped        ;
+; RAM_BLOCK_TYPE                     ; AUTO                                           ; Untyped        ;
+; BYTE_SIZE                          ; 8                                              ; Untyped        ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                      ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_A      ; OLD_DATA                                       ; Untyped        ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                           ; Untyped        ;
+; INIT_FILE                          ; db/circuito_monociclo.ram0_dmem_351e6b.hdl.mif ; Untyped        ;
+; INIT_FILE_LAYOUT                   ; PORT_A                                         ; Untyped        ;
+; MAXIMUM_DEPTH                      ; 0                                              ; Untyped        ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL                                         ; Untyped        ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                                         ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                         ; Untyped        ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                         ; Untyped        ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                                ; Untyped        ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                                ; Untyped        ;
+; ENABLE_ECC                         ; FALSE                                          ; Untyped        ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                          ; Untyped        ;
+; WIDTH_ECCSTATUS                    ; 3                                              ; Untyped        ;
+; DEVICE_FAMILY                      ; Cyclone IV E                                   ; Untyped        ;
+; CBXI_PARAMETER                     ; altsyncram_bmc1                                ; Untyped        ;
++------------------------------------+------------------------------------------------+----------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                            ;
++-------------------------------------------+---------------------------------+
+; Name                                      ; Value                           ;
++-------------------------------------------+---------------------------------+
+; Number of entity instances                ; 1                               ;
+; Entity Instance                           ; dmem:inst2|altsyncram:mem_rtl_0 ;
+;     -- OPERATION_MODE                     ; SINGLE_PORT                     ;
+;     -- WIDTH_A                            ; 32                              ;
+;     -- NUMWORDS_A                         ; 64                              ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                    ;
+;     -- WIDTH_B                            ; 1                               ;
+;     -- NUMWORDS_B                         ; 1                               ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                          ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                    ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                            ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                       ;
++-------------------------------------------+---------------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Tue May 27 10:23:07 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off circuito_monociclo -c circuito_monociclo
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 1 design units, including 1 entities, in source file circuito_monociclo.bdf
+    Info (12023): Found entity 1: circuito_monociclo
+Info (12021): Found 2 design units, including 1 entities, in source file ula_vhdl1.vhd
+    Info (12022): Found design unit 1: ula-behavior
+    Info (12023): Found entity 1: ula
+Info (12021): Found 2 design units, including 1 entities, in source file memoria_instrucao_vhdl2.vhd
+    Info (12022): Found design unit 1: imem-behaviour
+    Info (12023): Found entity 1: imem
+Info (12021): Found 2 design units, including 1 entities, in source file memoria_dados_vhdl.vhd
+    Info (12022): Found design unit 1: dmem-behave
+    Info (12023): Found entity 1: dmem
+Info (12021): Found 2 design units, including 1 entities, in source file banco_registradores_vhdl.vhd
+    Info (12022): Found design unit 1: banco_registradores-Behavioral
+    Info (12023): Found entity 1: banco_registradores
+Info (12021): Found 2 design units, including 1 entities, in source file sign_extend_vhdl.vhd
+    Info (12022): Found design unit 1: signExtend-behavior
+    Info (12023): Found entity 1: signExtend
+Warning (12090): Entity "mux" obtained from "mux_Vhdl.vhd" instead of from Quartus II megafunction library
+Info (12021): Found 2 design units, including 1 entities, in source file mux_vhdl.vhd
+    Info (12022): Found design unit 1: mux-behave
+    Info (12023): Found entity 1: mux
+Info (12021): Found 2 design units, including 1 entities, in source file main_controller_vhdl.vhd
+    Info (12022): Found design unit 1: mainController-behavior
+    Info (12023): Found entity 1: mainController
+Info (12021): Found 2 design units, including 1 entities, in source file alu_decoder_vhdl.vhd
+    Info (12022): Found design unit 1: aluDecoder-behavior
+    Info (12023): Found entity 1: aluDecoder
+Info (12021): Found 2 design units, including 1 entities, in source file desloca_dois_bits_esq_vhdl.vhd
+    Info (12022): Found design unit 1: deslocaDoisBitsEsq-behave
+    Info (12023): Found entity 1: deslocaDoisBitsEsq
+Info (12021): Found 2 design units, including 1 entities, in source file somador_vhdl.vhd
+    Info (12022): Found design unit 1: adder-behave
+    Info (12023): Found entity 1: adder
+Info (12021): Found 2 design units, including 1 entities, in source file somador_com_quatro_vhdl.vhd
+    Info (12022): Found design unit 1: somaQuatro-behave
+    Info (12023): Found entity 1: somaQuatro
+Info (12021): Found 2 design units, including 1 entities, in source file pc_vhdl.vhd
+    Info (12022): Found design unit 1: pc-behaviour
+    Info (12023): Found entity 1: pc
+Info (12021): Found 2 design units, including 1 entities, in source file combinador_vhdl.vhd
+    Info (12022): Found design unit 1: combinador-behaviour
+    Info (12023): Found entity 1: combinador
+Info (12021): Found 2 design units, including 1 entities, in source file desloca_dois_bits_esq_jump_vhdl.vhd
+    Info (12022): Found design unit 1: deslocaDoisBitsEsqJump-behave
+    Info (12023): Found entity 1: deslocaDoisBitsEsqJump
+Info (12021): Found 2 design units, including 1 entities, in source file conversor_para_led_7_seg_vhdl.vhd
+    Info (12022): Found design unit 1: hex_to_7seg-Behavioral
+    Info (12023): Found entity 1: hex_to_7seg
+Info (12021): Found 2 design units, including 1 entities, in source file decodificador_hexa_vhdl.vhd
+    Info (12022): Found design unit 1: hex_decoder-Behavioral
+    Info (12023): Found entity 1: hex_decoder
+Info (12021): Found 2 design units, including 1 entities, in source file divisor_clock_vhdl.vhd
+    Info (12022): Found design unit 1: clock_divider-behavior
+    Info (12023): Found entity 1: clock_divider
+Info (12127): Elaborating entity "circuito_monociclo" for the top level hierarchy
+Info (12128): Elaborating entity "hex_decoder" for hierarchy "hex_decoder:display_1"
+Info (12128): Elaborating entity "mux" for hierarchy "mux:inst6"
+Info (12128): Elaborating entity "mainController" for hierarchy "mainController:inst10"
+Info (12128): Elaborating entity "imem" for hierarchy "imem:inst17"
+Info (12128): Elaborating entity "pc" for hierarchy "pc:inst7"
+Info (12128): Elaborating entity "clock_divider" for hierarchy "clock_divider:inst9"
+Info (12128): Elaborating entity "ula" for hierarchy "ula:inst"
+Warning (10492): VHDL Process Statement warning at ula_Vhdl1.vhd(38): signal "Y" is read inside the Process Statement but isn't in the Process Statement's sensitivity list
+Info (12128): Elaborating entity "banco_registradores" for hierarchy "banco_registradores:inst3"
+Warning (10492): VHDL Process Statement warning at banco_registradores_Vhdl.vhd(37): signal "mem" is read inside the Process Statement but isn't in the Process Statement's sensitivity list
+Warning (10492): VHDL Process Statement warning at banco_registradores_Vhdl.vhd(40): signal "mem" is read inside the Process Statement but isn't in the Process Statement's sensitivity list
+Info (12128): Elaborating entity "mux" for hierarchy "mux:inst15"
+Info (12128): Elaborating entity "signExtend" for hierarchy "signExtend:inst4"
+Info (12128): Elaborating entity "aluDecoder" for hierarchy "aluDecoder:inst8"
+Info (12128): Elaborating entity "somaQuatro" for hierarchy "somaQuatro:inst16"
+Info (12128): Elaborating entity "adder" for hierarchy "adder:inst13"
+Info (12128): Elaborating entity "deslocaDoisBitsEsq" for hierarchy "deslocaDoisBitsEsq:inst11"
+Info (12128): Elaborating entity "combinador" for hierarchy "combinador:inst22"
+Info (12128): Elaborating entity "deslocaDoisBitsEsqJump" for hierarchy "deslocaDoisBitsEsqJump:inst23"
+Info (12128): Elaborating entity "dmem" for hierarchy "dmem:inst2"
+Info (276014): Found 1 instances of uninferred RAM logic
+    Info (276007): RAM logic "banco_registradores:inst3|mem" is uninferred due to asynchronous read logic
+Info (19000): Inferred 1 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "dmem:inst2|mem_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to SINGLE_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 6
+        Info (286033): Parameter NUMWORDS_A set to 64
+        Info (286033): Parameter OUTDATA_REG_A set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_A set to NONE
+        Info (286033): Parameter READ_DURING_WRITE_MODE_PORT_A set to OLD_DATA
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter INIT_FILE set to db/circuito_monociclo.ram0_dmem_351e6b.hdl.mif
+Info (12130): Elaborated megafunction instantiation "dmem:inst2|altsyncram:mem_rtl_0"
+Info (12133): Instantiated megafunction "dmem:inst2|altsyncram:mem_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "SINGLE_PORT"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "6"
+    Info (12134): Parameter "NUMWORDS_A" = "64"
+    Info (12134): Parameter "OUTDATA_REG_A" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "READ_DURING_WRITE_MODE_PORT_A" = "OLD_DATA"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "INIT_FILE" = "db/circuito_monociclo.ram0_dmem_351e6b.hdl.mif"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_bmc1.tdf
+    Info (12023): Found entity 1: altsyncram_bmc1
+Warning (14284): Synthesized away the following node(s):
+    Warning (14285): Synthesized away the following RAM node(s):
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a0"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a1"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a2"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a3"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a4"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a5"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a6"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a7"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a8"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a9"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a10"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a11"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a12"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a13"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a14"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a15"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a16"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a17"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a18"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a19"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a20"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a21"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a22"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a23"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a24"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a25"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a26"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a27"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a28"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a29"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a30"
+        Warning (14320): Synthesized away node "dmem:inst2|altsyncram:mem_rtl_0|altsyncram_bmc1:auto_generated|ram_block1a31"
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 854 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 735 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 1 input pins
+    Info (21059): Implemented 88 output pins
+    Info (21061): Implemented 646 logic cells
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 39 warnings
+    Info: Peak virtual memory: 4656 megabytes
+    Info: Processing ended: Tue May 27 10:23:09 2025
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:02
+
+

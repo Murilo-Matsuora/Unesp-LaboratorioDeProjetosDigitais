@@ -1,0 +1,3 @@
+URLs
+- PLA: https://docs.rs-online.com/f334/0900766b815d3cca.pdf
+- PAL: https://www.ti.com/lit/ds/symlink/pal16l8am.pdf?ts=1743416776006&ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FPAL16L8AM

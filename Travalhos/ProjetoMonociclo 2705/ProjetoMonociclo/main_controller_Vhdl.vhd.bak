@@ -1,0 +1,43 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_unsigned.all;
+--use IEEE.NUMERIC_STD_UNSIGNED.all;
+
+
+entity mainController is
+        PORT (	Funct, Op : IN std_logic_vector(5 downto 0);
+					MemtoReg, MemWrite, Branch, ALUSrc, RegDst, RegWrite: OUT std_logic;
+					ALUControl: OUT std_logic_vector(2 downto 0);
+					ALUOp: OUT std_logic_vector(1 downto 0)
+               );
+end mainController;
+
+
+architecture behavior of mainController is
+begin
+	process (Funct, Op) begin
+		case F is
+			when "000" => Y <= A and B;
+			when "001" => Y <= A or B;
+			when "010" => Y <= A + B;
+			--when "011" => Y <= ;
+			when "100" => Y <= A and (not B);
+			when "101" => Y <= A or (not B);
+			when "110" => Y <= A - B;
+			when "111" =>
+				 if A < B then
+                    Y <= "00000000000000000000000000000001";
+             else
+                    Y <= "00000000000000000000000000000000";
+             end if;
+			when others =>
+                Y <= (others => '0');
+		end case;
+		
+	end process;
+	process(F, Zero) begin
+		if Y = "00000000000000000000000000000000" then Zero <= '1';
+		else Zero <= '0';
+		end if;
+	end process;
+end behavior;

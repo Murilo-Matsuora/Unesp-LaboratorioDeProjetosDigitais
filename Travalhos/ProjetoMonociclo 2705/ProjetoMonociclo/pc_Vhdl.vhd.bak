@@ -1,0 +1,21 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity pc is
+	port(
+		pc_l : in STD_LOGIC_VECTOR(31 downto 0);
+		pc : out STD_LOGIC_VECTOR(31 downto 0)
+	);
+end pc;
+
+architecture behaviour of imem is
+begin
+	
+--	process(a)
+--	begin
+	rd <= mem(to_integer(unsigned(a(5 downto 0))));
+
+
+--	end process;
+end behaviour;
